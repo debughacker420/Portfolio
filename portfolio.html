@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ritesh Kumar Sharma – Full-stack developer</title>
+<meta name="claude:search" content="Personal portfolio website of Ritesh Kumar Sharma, a computer science student and full-stack developer working with React, Node.js and MongoDB. It shows two projects, skills, education and contact details, including a small interactive demo of a borrow-request workflow. Styled with a clean off-white and dark theme and a deep teal accent.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,700;1,9..144,800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#fafaf9; --surface:#fff; --ink:#111827; --muted:#52525b; --line:rgba(0,0,0,.08);
+  --accent:#0f766e; --accent-ink:#fff; --soft:#d8eeea; --ok:#047857;
+  --bg-glow:rgba(15,118,110,.08); --eyebrow:#0f766e; --border-strong:rgba(0,0,0,.14);
+  --card-shadow:0 20px 40px -15px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04);
+  --code-keyword:#0f766e; --code-key:#3f3f46; --code-string:#047857; --code-punct:#71717a; --status-dot:#16a34a;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0f12; --surface:#13191d; --ink:#f4f4f5; --muted:#9ca3af; --line:rgba(255,255,255,.09);
+    --accent:#2dd4bf; --accent-ink:#0b0f12; --soft:#123533; --ok:#34d399; color-scheme:dark;
+    --bg-glow:rgba(45,212,191,.10); --eyebrow:#5eead4; --border-strong:rgba(255,255,255,.16);
+    --card-shadow:0 24px 48px -12px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);
+    --code-keyword:#2dd4bf; --code-key:#d4d4d8; --code-string:#6ee7b7; --code-punct:#71717a; --status-dot:#22c55e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f12; --surface:#13191d; --ink:#f4f4f5; --muted:#9ca3af; --line:rgba(255,255,255,.09);
+  --accent:#2dd4bf; --accent-ink:#0b0f12; --soft:#123533; --ok:#34d399; color-scheme:dark;
+  --bg-glow:rgba(45,212,191,.10); --eyebrow:#5eead4; --border-strong:rgba(255,255,255,.16);
+  --card-shadow:0 24px 48px -12px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);
+  --code-keyword:#2dd4bf; --code-key:#d4d4d8; --code-string:#6ee7b7; --code-punct:#71717a; --status-dot:#22c55e;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;margin-bottom:1.6rem}
+p{margin:0 0 1rem}
+section{padding:5rem 0}
+
+/* nav */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:1rem}
+.logo{font:500 1.05rem var(--mono);letter-spacing:.04em;text-decoration:none}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+.nav ul a:hover{color:var(--accent)}
+.theme{border:1px solid var(--border-strong);background:transparent;color:var(--ink);border-radius:999px;padding:.4rem .9rem;font:500 .85rem var(--body);cursor:pointer}
+:root[data-theme="dark"] .theme{border-color:rgba(45,212,191,.4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme{border-color:rgba(45,212,191,.4)}}
+@media (max-width:640px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding:5.5rem 0 4rem;position:relative;overflow:hidden}
+.hero::after{ /* jali-style lattice, a nod to Jaipur window screens */
+  content:"";position:absolute;right:-120px;top:30px;width:520px;height:520px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%,transparent 0 22%,var(--soft) 22% 24%,transparent 24% 100%),
+    conic-gradient(from 0deg,var(--soft),transparent 12%,var(--soft) 25%,transparent 37%,var(--soft) 50%,transparent 62%,var(--soft) 75%,transparent 87%,var(--soft));
+  opacity:.8;z-index:0;
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);
+  animation:turn 90s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.hero .wrap{position:relative;z-index:1}
+.hero::after{display:none}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(650px circle at 60% 25%,var(--bg-glow),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:2.5rem;align-items:center}
+.codecard{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-shadow);transform:rotate(1.5deg);transition:transform .25s ease,box-shadow .25s ease;font:400 .85rem/1.75 var(--mono);animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) backwards}
+.codecard:hover{transform:rotate(0deg)}
+.codecard .bar{display:flex;gap:6px;align-items:center;padding:.7rem .9rem;border-bottom:1px solid var(--line);color:var(--muted);font-size:.75rem}
+.codecard .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.codecard .bar span{margin-left:.5rem}
+.codecard pre{margin:0;padding:1rem 1.1rem 1.2rem;white-space:pre-wrap;font:inherit}
+.codecard pre{color:var(--code-key)}
+.k{color:var(--code-keyword)}.s{color:var(--code-string)}.c{color:var(--muted);font-style:italic}.key{color:var(--code-key)}.p{color:var(--code-punct)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--status-dot);box-shadow:0 0 8px var(--status-dot);margin-right:.5rem;animation:pulse 1.8s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(1.5deg) translateY(-10px)}}
+@keyframes pulse{50%{opacity:.3}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.codecard{max-width:360px;transform:none;animation:none;margin-top:1rem}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:1.1rem 0;background:var(--surface)}
+.track{display:flex;width:max-content;animation:slide 32s linear infinite;font:700 1.5rem var(--display);color:var(--muted)}
+.track span{white-space:nowrap;padding-right:3rem}
+.track span::after{content:"\2726";margin-left:3rem;color:var(--muted);font-size:1rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--accent);z-index:40}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+.panel{transition:transform .25s ease,box-shadow .25s ease}
+.panel:hover{border-color:var(--ink)}
+.project h3{transition:color .2s}
+.project:hover h3{color:var(--accent)}
+.timeline li:hover::before{transform:scale(1.4)}
+.timeline li::before{transition:transform .2s}
+.eyebrow{font:500 .85rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);margin:0 0 1.4rem}
+.hero h1{font-size:clamp(2.8rem,7.2vw,5.4rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{display:block;color:var(--accent);font-style:italic}
+.hero .lead{max-width:40rem;font-size:1.25rem;color:var(--muted);margin:1.6rem 0 2.2rem}
+.hero h1,.hero .lead,.hero .cta{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead{animation-delay:.12s}.hero .cta{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.95rem 1.6rem;border-radius:4px;font-weight:500;text-decoration:none;border:1.5px solid var(--line);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.facts{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:3.2rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.facts b{display:block;color:var(--ink);font:700 1.05rem var(--display)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about p{color:var(--muted)}
+.about p:first-of-type{color:var(--ink);font-size:1.25rem;line-height:1.5}
+@media (max-width:800px){.about{grid-template-columns:1fr;gap:1rem}}
+
+/* projects */
+.project{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;padding:2.4rem 0;border-top:1px solid var(--line)}
+.project:last-child{border-bottom:1px solid var(--line)}
+.project h3{font-size:1.9rem;font-weight:700;margin-bottom:.5rem}
+.project .sub{color:var(--muted);margin-bottom:1.2rem}
+.project ul{margin:0 0 1.2rem;padding-left:1.1rem;color:var(--muted)}
+.project li{margin-bottom:.5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0;list-style:none}
+.tags li{margin:0;padding:.22rem .7rem;border-radius:999px;background:var(--soft);color:var(--ink);font-size:.85rem;font-weight:500}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.5rem;align-self:start}
+.panel h4{margin:0 0 .3rem;font:700 1.1rem var(--display)}
+.panel p.hint{font-size:.9rem;color:var(--muted);margin-bottom:1.2rem}
+@media (max-width:860px){.project{grid-template-columns:1fr}}
+
+/* borrow flow demo */
+.flow{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:.5rem}
+.flow li{display:flex;align-items:center;gap:.8rem;padding:.65rem .9rem;border-radius:12px;border:1.5px solid var(--line);color:var(--muted);transition:all .25s}
+.flow li i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;flex:none;transition:all .25s}
+.flow li.done{color:var(--ink);border-color:var(--line)}
+.flow li.done i{background:var(--ok);border-color:var(--ok)}
+.flow li.now{border-color:var(--ink);color:var(--ink);background:var(--soft);font-weight:600}
+.flow li.now i{background:var(--ink);border-color:var(--ink)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+.row button{font:600 .9rem var(--body);padding:.6rem 1rem;border-radius:4px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg)}
+.row button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row button:disabled{opacity:.45;cursor:not-allowed}
+.msg{min-height:1.5em;margin:.9rem 0 0;font-size:.9rem;color:var(--muted)}
+
+/* analyzer panel */
+.drop{border:2px dashed var(--line);border-radius:14px;padding:1.2rem;text-align:center;color:var(--muted);margin-bottom:1rem;font-size:.95rem}
+.skills-found{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{padding:.25rem .7rem;border-radius:999px;font-size:.85rem;font-weight:500;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:var(--body)}
+.chip[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.chip.miss{border-style:dashed;color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem}
+.skills div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--line)}
+.skills dt{font:700 1rem var(--display)}
+.skills dd{margin:0;color:var(--muted)}
+.skills-list{margin:0}
+@media (max-width:800px){.skills{grid-template-columns:1fr}.skills div{grid-template-columns:7.5rem 1fr}}
+
+/* education */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 2rem 1rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.6rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);box-sizing:content-box}
+.timeline h3{font-size:1.2rem;font-weight:700}
+.timeline .when{color:var(--muted);font-size:.95rem}
+.score{display:inline-block;margin-top:.3rem;padding:.15rem .7rem;border-radius:8px;background:var(--soft);font-weight:600;font-size:.9rem}
+
+/* strengths */
+.strengths{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem 3rem}
+.strengths div{padding-top:1rem;border-top:2px solid var(--ink)}
+.strengths h3{font-size:1.15rem;margin-bottom:.3rem}
+.strengths p{color:var(--muted);margin:0}
+@media (max-width:700px){.strengths{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:6px;padding:clamp(2rem,6vw,4rem)}
+.contact h2{color:var(--bg);margin-bottom:1rem;font-size:clamp(2rem,5vw,3.4rem)}
+.contact p{max-width:30rem;opacity:.8}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn.primary{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">rks.dev</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Dark mode</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+      <div>
+      <p class="eyebrow">Full stack developer — open to internships</p>
+      <h1>Ritesh Kumar <span>Sharma</span></h1>
+      <p class="lead">I build full-stack web applications with React, Node.js and REST APIs, and I enjoy working closely with other people to ship software that does what it’s supposed to do.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="#projects">View my work</a>
+      </div>
+      </div>
+      <aside class="codecard" aria-label="Profile summary">
+        <div class="bar"><i></i><i></i><i></i><span>profile.js</span></div>
+<pre><span class="k">const</span> ritesh <span class="p">=</span> <span class="p">{</span>
+  <span class="key">role</span><span class="p">:</span> <span class="s">"Full stack developer"</span><span class="p">,</span>
+  <span class="key">stack</span><span class="p">:</span> <span class="p">[</span><span class="s">"React"</span><span class="p">,</span> <span class="s">"Node.js"</span><span class="p">,</span>
+    <span class="s">"MongoDB"</span><span class="p">],</span>
+  <span class="key">core</span><span class="p">:</span> <span class="p">[</span><span class="s">"Java"</span><span class="p">,</span> <span class="s">"C++"</span><span class="p">],</span>
+  <span class="key">learning</span><span class="p">:</span> <span class="s">"always"</span><span class="p">,</span>
+  <span class="live"></span><span class="key">status</span><span class="p">:</span> <span class="s">"open to internships"</span>
+<span class="p">};</span></pre>
+      </aside>
+      </div>
+      <div class="facts">
+        <div><b>B.E. Computer Science</b>Chandigarh University, 2023 – 2027</div>
+        <div><b>2 full-stack projects</b>React, Express, MongoDB</div>
+        <div><b>Java and C++</b>Strong DSA and OOP base</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section id="about">
+    <div class="wrap about">
+      <h2>About me</h2>
+      <div>
+        <p>I like turning a messy real-world process into a clear set of screens, APIs and rules that people can trust.</p>
+        <p>My foundation is in Java, C++ and core CS: data structures, algorithms, DBMS and object-oriented design. On top of that I build full-stack apps, with secure login, clean REST APIs and databases designed around how the data is actually used.</p>
+        <p>I’m focused on writing clean, well-structured code and on picking up modern web tools quickly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <div>
+          <h3>Campus Resource Exchange Platform</h3>
+          <p class="sub">Buy, sell, borrow and lend within the college community.</p>
+          <ul>
+            <li>A full-stack marketplace for books, electronics, lab equipment and hostel essentials.</li>
+            <li>A borrow-request workflow with enforced status changes, so a lending can only move forward in the right order.</li>
+            <li>JWT login with owner-only permissions for creating, editing and managing listings and requests.</li>
+            <li>REST APIs with search, category filters and owner dashboards, backed by MongoDB schemas for users, items and borrow requests.</li>
+          </ul>
+          <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li></ul>
+        </div>
+        <div class="panel" aria-labelledby="flow-title">
+          <h4 id="flow-title">Try the borrow workflow</h4>
+          <p class="hint">A request can only move to the next step. Nothing can be skipped.</p>
+          <ol class="flow" id="flow">
+            <li><i></i>Pending</li>
+            <li><i></i>Approved</li>
+            <li><i></i>Borrowed</li>
+            <li><i></i>Returned</li>
+          </ol>
+          <div class="row">
+            <button id="advance" type="button">Approve request</button>
+            <button id="skip" class="ghost" type="button">Try to skip a step</button>
+            <button id="reset" class="ghost" type="button">Start over</button>
+          </div>
+          <p class="msg" id="flowmsg" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>AI Resume Analyzer</h3>
+          <p class="sub">Upload a resume, find the missing skills, get advice for a target role.</p>
+          <ul>
+            <li>A full-stack app where users upload a PDF resume and receive personalised, role-specific suggestions.</li>
+            <li>A PDF parsing and text extraction pipeline, followed by structured prompts to the Gemini API for the analysis.</li>
+            <li>JWT login with bcrypt password hashing, so each user only sees their own resumes and analysis history.</li>
+            <li>Express REST APIs for upload, AI analysis, history and profile management.</li>
+          </ul>
+          <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li><li>Gemini API</li></ul>
+        </div>
+        <div class="panel">
+          <h4>See how the analysis reads</h4>
+          <p class="hint">Pick the skills a resume already has. The rest show up as gaps to work on.</p>
+          <div class="drop">resume.pdf, parsed into text</div>
+          <div class="skills-found" id="skillchips"></div>
+          <p class="msg" id="skillmsg" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl class="skills skills-list">
+        <div><dt>Languages</dt><dd>Java, C++, Python</dd></div>
+        <div><dt>Frontend</dt><dd>React, JavaScript, HTML, CSS</dd></div>
+        <div><dt>Backend</dt><dd>Node.js, Express.js, REST APIs, JWT, bcrypt</dd></div>
+        <div><dt>Databases</dt><dd>MongoDB, MySQL</dd></div>
+        <div><dt>AI and APIs</dt><dd>Gemini API</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, Postman, VS Code</dd></div>
+        <div><dt>Core CS</dt><dd>Data structures and algorithms, DBMS, object-oriented programming</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <h3>B.E. in Computer Science Engineering</h3>
+          <div class="when">Chandigarh University, 2023 – 2027</div>
+          <span class="score">CGPA 7.21</span>
+        </li>
+        <li>
+          <h3>Class XII</h3>
+          <div class="when">Universe Public School, Jaipur</div>
+          <span class="score">93.6%</span>
+        </li>
+        <li>
+          <h3>Class X</h3>
+          <div class="when">Army Public School, Jaipur</div>
+          <span class="score">90.6%</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="strengths">
+    <div class="wrap">
+      <h2>How I work</h2>
+      <div class="strengths">
+        <div><h3>I break problems down</h3><p>I approach academic and project work analytically, one clear step at a time.</p></div>
+        <div><h3>I explain things clearly</h3><p>I communicate well in technical discussions and when working with others.</p></div>
+        <div><h3>I take ownership</h3><p>I’m comfortable working on my own and as part of a team.</p></div>
+        <div><h3>I keep learning</h3><p>I pick up new tools fast and keep improving my skills.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Let’s build something useful.</h2>
+        <p>I’m open to internships and entry-level roles. Email is the quickest way to reach me.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:riteshkumarsharma242@gmail.com">riteshkumarsharma242@gmail.com</a>
+          <a class="btn" href="tel:+919057213481">+91 90572 13481</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Ritesh Kumar Sharma</div>
+</footer>
+
+<script>
+/* theme toggle */
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function isDark(){
+    var t=root.getAttribute('data-theme');
+    if(t) return t==='dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function label(){btn.textContent=isDark()?'Light mode':'Dark mode';}
+  try{var s=localStorage.getItem('theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
+  label();
+  btn.addEventListener('click',function(){
+    var next=isDark()?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+    label();
+  });
+})();
+
+/* borrow workflow demo */
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('#flow li'));
+  var adv=document.getElementById('advance'), skip=document.getElementById('skip'),
+      reset=document.getElementById('reset'), msg=document.getElementById('flowmsg');
+  var labels=['Approve request','Mark as borrowed','Mark as returned','Completed'];
+  var i=0;
+  function draw(){
+    steps.forEach(function(li,n){
+      li.className=n<i?'done':(n===i?'now':'');
+    });
+    adv.textContent=labels[i];
+    adv.disabled=(i===steps.length-1);
+    skip.disabled=(i===steps.length-1);
+  }
+  adv.addEventListener('click',function(){
+    if(i<steps.length-1){i++;msg.textContent='Status changed to '+steps[i].textContent+'.';draw();}
+  });
+  skip.addEventListener('click',function(){
+    msg.textContent='Rejected: a request in "'+steps[i].textContent+'" can only move to "'+steps[i+1].textContent+'".';
+  });
+  reset.addEventListener('click',function(){i=0;msg.textContent='Back to Pending.';draw();});
+  draw();
+})();
+
+/* motion: marquee, progress bar, hero glow, reveal on scroll */
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var items=['React','Node.js','Express','MongoDB','JWT','Java','C++','Python','Git','Gemini API','MySQL'];
+  var track=document.getElementById('track');
+  if(track){track.innerHTML=items.concat(items).map(function(t){return '<span>'+t+'</span>';}).join('');}
+  var bar=document.getElementById('progress');
+  function prog(){var h=root.scrollHeight-window.innerHeight;bar.style.width=(h>0?window.scrollY/h*100:0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+  var hero=document.querySelector('.hero');
+  var els=[].slice.call(document.querySelectorAll('.project,.timeline li,.strengths div,.skills div,#about .about>*,.contact'));
+  els.forEach(function(el){el.classList.add('rv');});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    els.forEach(function(el){io.observe(el);});
+  } else {els.forEach(function(el){el.classList.add('in');});}
+})();
+
+/* resume skill gap demo */
+(function(){
+  var wanted=['React','Node.js','MongoDB','Git','Docker','TypeScript','REST APIs','Testing'];
+  var have={'React':1,'Node.js':1,'MongoDB':1,'Git':1,'REST APIs':1};
+  var box=document.getElementById('skillchips'), msg=document.getElementById('skillmsg');
+  function update(){
+    var missing=[].slice.call(box.children).filter(function(c){return c.getAttribute('aria-pressed')!=='true';})
+      .map(function(c){return c.textContent;});
+    msg.textContent=missing.length
+      ? 'Suggested next: add '+missing.join(', ')+' to this resume for a full-stack role.'
+      : 'No gaps found for this role.';
+  }
+  wanted.forEach(function(s){
+    var b=document.createElement('button');
+    b.type='button';b.className='chip'+(have[s]?'':' miss');b.textContent=s;
+    b.setAttribute('aria-pressed',have[s]?'true':'false');
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')==='true';
+      b.setAttribute('aria-pressed',on?'false':'true');
+      b.classList.toggle('miss',on);
+      update();
+    });
+    box.appendChild(b);
+  });
+  update();
+})();
+</script>
+</body>
+</html>
